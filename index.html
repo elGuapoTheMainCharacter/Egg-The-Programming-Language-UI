@@ -1,15 +1,99 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
-  <link rel="stylesheet" href="style.css"/>
-  <title>Egg The Programming Language</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <title>Egg – A Tiny Programming Language</title>
 </head>
 <body>
-  <h1>Egg Programming Language</h1>
-  <textarea id="code-input" placeholder="Enter your Egg code here..."></textarea>
-  <button id="run-button">Run</button>
-  <div id="output"></div>
+  <header>
+    <h1>Egg</h1>
+    <p>A tiny programming language that runs in your browser.</p>
+  </header>
+
+  <main>
+    <section class="editor">
+      <div class="toolbar">
+        <select id="example-select" aria-label="Load an example">
+          <option value="">Load an example…</option>
+          <option value="hello">Hello world</option>
+          <option value="sum">Loop: sum 1 to 10</option>
+          <option value="factorial">Function: factorial</option>
+          <option value="arrays">Arrays: average</option>
+          <option value="fizzbuzz">FizzBuzz</option>
+        </select>
+        <button id="clear-button" class="ghost">Clear output</button>
+        <button id="run-button">Run ▶</button>
+      </div>
+      <textarea id="code-input" spellcheck="false" aria-label="Egg code"></textarea>
+      <p class="hint">Press Ctrl + Enter to run.</p>
+      <h2>Output</h2>
+      <div id="output" aria-live="polite"></div>
+    </section>
+
+    <aside class="manual">
+      <h2>User manual</h2>
+
+      <details open>
+        <summary>The basics</summary>
+        <p>Everything in Egg is an expression. You call things by writing a name followed by arguments in brackets: <code>+(2, 3)</code> gives 5.</p>
+        <p>A program is one expression, so wrap several steps in <code>do(...)</code>. Lines starting with <code>#</code> are comments.</p>
+      </details>
+
+      <details>
+        <summary>Values</summary>
+        <p>Numbers: <code>42</code>, <code>-7</code>, <code>3.5</code><br>
+        Text: <code>"hello"</code> (use <code>\n</code> for a new line)<br>
+        Booleans: <code>true</code>, <code>false</code></p>
+      </details>
+
+      <details>
+        <summary>Variables</summary>
+        <p><code>define(x, 10)</code> creates a variable.<br>
+        <code>set(x, 20)</code> changes an existing one, even from inside a function.</p>
+      </details>
+
+      <details>
+        <summary>Maths and comparison</summary>
+        <p><code>+ - * / %</code> &nbsp; e.g. <code>%(10, 3)</code> gives 1<br>
+        <code>== != &lt; &gt; &lt;= &gt;=</code> return true or false<br>
+        <code>and(a, b)</code>, <code>or(a, b)</code>, <code>not(a)</code></p>
+        <p><code>sqrt floor round abs max min</code>, and <code>random(1, 6)</code> for a whole number in a range.</p>
+      </details>
+
+      <details>
+        <summary>Decisions and loops</summary>
+        <p><code>if(condition, then, else)</code>. The else part is optional.</p>
+        <p><code>while(condition, body)</code> repeats the body while the condition is true.</p>
+      </details>
+
+      <details>
+        <summary>Functions</summary>
+        <p><code>fun(a, b, body)</code> makes a function. The last argument is the body.</p>
+        <pre>define(square, fun(n, *(n, n)))
+square(4)   # 16</pre>
+      </details>
+
+      <details>
+        <summary>Arrays</summary>
+        <p><code>array(1, 2, 3)</code> makes a list. Use <code>length(list)</code>, <code>element(list, 0)</code> for the first item, and <code>push(list, 4)</code> to add one.</p>
+      </details>
+
+      <details>
+        <summary>Text</summary>
+        <p><code>join("Hi ", name)</code> sticks values together. <code>upper(s)</code> and <code>lower(s)</code> change case. <code>print(a, b)</code> prints values separated by spaces.</p>
+      </details>
+
+      <details>
+        <summary>Common errors</summary>
+        <p><strong>Unexpected text after program:</strong> you wrote two statements without <code>do(...)</code>.<br>
+        <strong>Undefined binding:</strong> the name was never defined, or is misspelled.<br>
+        <strong>Program ran too long:</strong> a <code>while</code> loop never became false.</p>
+      </details>
+    </aside>
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
